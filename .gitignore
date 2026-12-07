@@ -1,0 +1,56 @@
+# CMake & 빌드 디렉토리 (FetchContent로 다운로드되는 raylib, rtaudio 포함)
+build/
+cmake-build-*/
+out/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+Makefile
+
+# 컴파일된 오브젝트 및 실행 파일
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+
+# Steinberg ASIO SDK (라이선스 재배포 제한 및 Windows 전용 로컬 파일)
+third_party/asiosdk/
+
+# 외부 라이브러리(imgui, rlImGui, kissfft)까지 모두 제외하고 직접 클론해서 쓰려면 아래 주석 해제
+# third_party/
+
+# 런타임 로컬 설정 및 로그 (사용자별 오디오 인터페이스/싱크 오프셋 저장 파일)
+config.json
+*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE & 에디터 (VS Code, Visual Studio, CLion, Xcode)
+.vscode/*
+!.vscode/extensions.json
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+.idea/
+*.xcworkspace
+*.xcodeproj
+
