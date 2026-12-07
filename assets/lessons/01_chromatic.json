@@ -1,0 +1,247 @@
+{
+  "title": "크로매틱 연습 (Chromatic)",
+  "subtitle": "6번줄~1번줄 1-2-3-4 프렛 기초 운지",
+  "bpm": 80,
+  "notes": [
+    {
+      "string": 6,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 6,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 6,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 6,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 5,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 5,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 5,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 5,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 4,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 4,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 4,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 4,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 3,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 3,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 3,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 3,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 2,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 2,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 2,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 2,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 1,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 1,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 1,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 1,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 1,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 1,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 1,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 1,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 2,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 2,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 2,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 2,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 3,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 3,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 3,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 3,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 4,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 4,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 4,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 4,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 5,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 5,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 5,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 5,
+      "fret": 1,
+      "beats": 1.0
+    },
+    {
+      "string": 6,
+      "fret": 4,
+      "beats": 1.0
+    },
+    {
+      "string": 6,
+      "fret": 3,
+      "beats": 1.0
+    },
+    {
+      "string": 6,
+      "fret": 2,
+      "beats": 1.0
+    },
+    {
+      "string": 6,
+      "fret": 1,
+      "beats": 1.0
+    }
+  ]
+}

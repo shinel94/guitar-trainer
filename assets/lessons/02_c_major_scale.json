@@ -1,0 +1,30 @@
+{
+  "title": "C Major 스케일",
+  "subtitle": "개방현 포지션 C3 -> G4 -> C3 상하행",
+  "bpm": 80,
+  "notes": [
+    { "string": 5, "fret": 3, "beats": 1.0 },
+    { "string": 4, "fret": 0, "beats": 1.0 },
+    { "string": 4, "fret": 2, "beats": 1.0 },
+    { "string": 4, "fret": 3, "beats": 1.0 },
+    { "string": 3, "fret": 0, "beats": 1.0 },
+    { "string": 3, "fret": 2, "beats": 1.0 },
+    { "string": 2, "fret": 0, "beats": 1.0 },
+    { "string": 2, "fret": 1, "beats": 1.0 },
+    { "string": 2, "fret": 3, "beats": 1.0 },
+    { "string": 1, "fret": 0, "beats": 1.0 },
+    { "string": 1, "fret": 1, "beats": 1.0 },
+    { "string": 1, "fret": 3, "beats": 1.0 },
+    { "string": 1, "fret": 1, "beats": 1.0 },
+    { "string": 1, "fret": 0, "beats": 1.0 },
+    { "string": 2, "fret": 3, "beats": 1.0 },
+    { "string": 2, "fret": 1, "beats": 1.0 },
+    { "string": 2, "fret": 0, "beats": 1.0 },
+    { "string": 3, "fret": 2, "beats": 1.0 },
+    { "string": 3, "fret": 0, "beats": 1.0 },
+    { "string": 4, "fret": 3, "beats": 1.0 },
+    { "string": 4, "fret": 2, "beats": 1.0 },
+    { "string": 4, "fret": 0, "beats": 1.0 },
+    { "string": 5, "fret": 3, "beats": 1.0 }
+  ]
+}

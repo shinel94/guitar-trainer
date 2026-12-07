@@ -1,5 +1,7 @@
 #pragma once
 
+#include "AudioAnalyzer.h"
+
 #include <atomic>
 #include <cstdint>
 #include <memory>
@@ -7,6 +9,7 @@
 #include <vector>
 
 class RtAudio; // Raylib과 Win32 헤더 충돌 방지를 위한 전방 선언
+class SynthAudio;
 
 struct AudioDeviceInfo {
     unsigned int id = 0;
@@ -46,17 +49,20 @@ public:
     bool isRunning() const { return isRunning_.load(); }
 
     // 실시간 상태 조회 (렌더링 스레드에서 Lock-free 호출)
+    void setMonitorSink(SynthAudio* sink);
     void setInputGain(float gain) { inputGain_.store(gain); }
     float getInputGain() const { return inputGain_.load(); }
 
     float getCurrentRms() const { return currentRms_.load(); }
     float getCurrentPeak() const { return currentPeak_.load(); }
     double getMasterClockMs() const { return masterClockMs_.load(); }
+    AudioAnalysisResult getAnalysisResult() const { return analyzer_.getLatestResult(); }
     unsigned int getActualBufferFrames() const { return actualBufferFrames_; }
     unsigned int getSampleRate() const { return sampleRate_; }
 
-    // 오실로스코프 시각화용 최신 파형 데이터 복사
+    // 오실로스코프 시각화용 최신 파형 데이터 복사 및 DSP 분석 갱신 (렌더링 스레드 호출)
     void copyRecentWaveform(std::vector<float>& outBuffer) const;
+    void updateAnalysis(const std::vector<float>& waveform);
 
 private:
     static int audioCallback(void* outputBuffer,
@@ -86,5 +92,8 @@ private:
     // 단일 생산자(Audio Thread) - 단일 소비자(Render Thread) 링 버퍼
     std::vector<float> ringBuffer_;
     std::atomic<size_t> writeIndex_{0};
+
+    AudioAnalyzer analyzer_;
+    std::atomic<SynthAudio*> monitorSink_{nullptr};
 };
 

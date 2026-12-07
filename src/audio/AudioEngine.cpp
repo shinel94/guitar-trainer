@@ -1,9 +1,17 @@
 #include "AudioEngine.h"
+#include "SynthAudio.h"
 #include "RtAudio.h"
 
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+
+void AudioEngine::setMonitorSink(SynthAudio* sink) {
+    monitorSink_.store(sink, std::memory_order_release);
+    if (sink && isRunning_.load(std::memory_order_relaxed)) {
+        sink->setMonitorInputSampleRate(sampleRate_);
+    }
+}
 
 AudioEngine::AudioEngine()
     : ringBuffer_(WAVEFORM_BUFFER_SIZE, 0.0f) {
@@ -98,10 +106,11 @@ bool AudioEngine::startStream(unsigned int deviceId,
     inParams.firstChannel = 0;
 
     RtAudio::StreamOptions options;
-    options.flags = RTAUDIO_MINIMIZE_LATENCY;
+    options.flags = 0; // 요청한 bufferFrames(64~512)를 존중하도록 강제 최소 지연 플래그 해제
 
     totalProcessedSamples_.store(0);
     masterClockMs_.store(0.0);
+    analyzer_.reset();
 
     RtAudioErrorType err = rtAudio_->openStream(
         nullptr,
@@ -117,6 +126,15 @@ bool AudioEngine::startStream(unsigned int deviceId,
     if (err != RTAUDIO_NO_ERROR) {
         std::cerr << "[AudioEngine] openStream error: " << rtAudio_->getErrorText() << "\n";
         return false;
+    }
+
+    unsigned int streamRate = rtAudio_->getStreamSampleRate();
+    if (streamRate > 0) {
+        sampleRate_ = streamRate;
+    }
+
+    if (auto* sink = monitorSink_.load(std::memory_order_acquire)) {
+        sink->setMonitorInputSampleRate(sampleRate_);
     }
 
     err = rtAudio_->startStream();
@@ -142,6 +160,7 @@ void AudioEngine::stopStream() {
     isRunning_.store(false);
     currentRms_.store(0.0f);
     currentPeak_.store(0.0f);
+    analyzer_.reset();
 }
 
 int AudioEngine::audioCallback(void* /*outputBuffer*/,
@@ -167,6 +186,7 @@ void AudioEngine::processInput(const float* input, unsigned int nBufferFrames) {
     float peak = 0.0f;
 
     size_t wIdx = writeIndex_.load(std::memory_order_relaxed);
+    SynthAudio* sink = monitorSink_.load(std::memory_order_acquire);
 
     // 인터리브(Interleaved) 버퍼에서 선택된 모노 채널 샘플만 추출
     for (unsigned int i = 0; i < nBufferFrames; ++i) {
@@ -179,6 +199,9 @@ void AudioEngine::processInput(const float* input, unsigned int nBufferFrames) {
 
         ringBuffer_[wIdx] = sample;
         wIdx = (wIdx + 1) % WAVEFORM_BUFFER_SIZE;
+        if (sink) {
+            sink->pushMonitorSample(sample);
+        }
     }
 
     writeIndex_.store(wIdx, std::memory_order_release);
@@ -191,6 +214,14 @@ void AudioEngine::processInput(const float* input, unsigned int nBufferFrames) {
     uint64_t totalSamples = totalProcessedSamples_.fetch_add(nBufferFrames, std::memory_order_relaxed) + nBufferFrames;
     double clockMs = (static_cast<double>(totalSamples) / static_cast<double>(sampleRate_)) * 1000.0;
     masterClockMs_.store(clockMs, std::memory_order_release);
+
+    analyzer_.updateOnset(clockMs, rms);
+}
+
+void AudioEngine::updateAnalysis(const std::vector<float>& waveform) {
+    if (isRunning_.load(std::memory_order_relaxed) && waveform.size() >= AudioAnalyzer::WINDOW_SIZE) {
+        analyzer_.analyzeSnapshot(waveform.data(), waveform.size(), sampleRate_);
+    }
 }
 
 void AudioEngine::copyRecentWaveform(std::vector<float>& outBuffer) const {

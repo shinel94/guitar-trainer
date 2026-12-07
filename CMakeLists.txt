@@ -51,6 +51,9 @@ add_library(kissfft STATIC
     third_party/kissfft/kiss_fftr.c
 )
 target_include_directories(kissfft PUBLIC third_party/kissfft)
+if(NOT MSVC)
+    target_compile_options(kissfft PRIVATE -U_OPENMP)
+endif()
 
 # 5. 메인 실행 파일 및 소스 등록
 file(GLOB_RECURSE APP_SOURCES "src/*.cpp")
